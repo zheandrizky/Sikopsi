@@ -1,32 +1,30 @@
--- phpMyAdmin SQL Dump
--- version 5.2.1
--- https://www.phpmyadmin.net/
+-- ============================================================
+-- SIKOPSI - Skema Database dan Data Contoh
+-- ============================================================
+-- Database : sikopsi
+-- Engine   : InnoDB
+-- Charset  : utf8mb4 / utf8mb4_general_ci
 --
--- Host: 127.0.0.1
--- Waktu pembuatan: 24 Jul 2024 pada 15.35
--- Versi server: 10.4.32-MariaDB
--- Versi PHP: 8.2.12
+-- Catatan:
+-- - File ini aman di-import ulang, tabel lama akan dihapus (DROP).
+-- - Seluruh data di bawah adalah data dummy untuk keperluan demo.
+-- - Password pada tabel anggota berupa hash bcrypt, bukan password asli.
+-- ============================================================
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
-START TRANSACTION;
 SET time_zone = "+00:00";
+SET NAMES utf8mb4;
+SET FOREIGN_KEY_CHECKS = 0;
 
+CREATE DATABASE IF NOT EXISTS `sikopsi`
+  DEFAULT CHARACTER SET utf8mb4
+  COLLATE utf8mb4_general_ci;
+USE `sikopsi`;
 
-/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
-/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
-/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
-/*!40101 SET NAMES utf8mb4 */;
-
---
--- Database: `sikopsi`
---
-
--- --------------------------------------------------------
-
---
--- Struktur dari tabel `anggota`
---
-
+-- ------------------------------------------------------------
+-- Tabel `anggota`
+-- ------------------------------------------------------------
+DROP TABLE IF EXISTS `anggota`;
 CREATE TABLE `anggota` (
   `nik` int(11) NOT NULL,
   `nama_anggota` varchar(100) DEFAULT NULL,
@@ -36,13 +34,12 @@ CREATE TABLE `anggota` (
   `no_telp` varchar(13) DEFAULT NULL,
   `tempat_lahir` varchar(50) DEFAULT NULL,
   `tgl_lahir` date DEFAULT NULL,
-  `jabatan` varchar(20) DEFAULT NULL
+  `jabatan` varchar(20) DEFAULT NULL,
+  PRIMARY KEY (`nik`),
+  UNIQUE KEY `anggota_pk` (`nik`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
---
--- Dumping data untuk tabel `anggota`
---
-
+-- Data contoh tabel `anggota`
 INSERT INTO `anggota` (`nik`, `nama_anggota`, `password`, `alamat_anggota`, `jenis_kelamin`, `no_telp`, `tempat_lahir`, `tgl_lahir`, `jabatan`) VALUES
 (101, 'Pengurus', '$2y$10$sTxnIRRkUNNteNPCYFLxTeLsl/.9xYkrSBwnd0Iua9Lk57PXkHsf.', 'Jl. Merpati No.1', 'Laki-laki', '081234567890', 'Jakarta', '1990-01-01', 'pengurus'),
 (102, 'Ketua', '$2y$10$sTxnIRRkUNNteNPCYFLxTeLsl/.9xYkrSBwnd0Iua9Lk57PXkHsf.', 'Jl. Kenari No.2', 'Perempuan', '081234567891', 'Bandung', '1992-02-02', 'ketua'),
@@ -60,12 +57,10 @@ INSERT INTO `anggota` (`nik`, `nama_anggota`, `password`, `alamat_anggota`, `jen
 (210, 'Angeline', '$2y$10$sHWu/eapd/.3EAgpsJUq/OqJEhMEsocN6BhdWjXklwyqWjK7QhNji', NULL, NULL, NULL, NULL, NULL, 'anggota'),
 (212, NULL, '$2y$10$MYHeSJVVAzbzdhOg8vD/l.Ig4e9MtU6jbpBOZKdRZ4uvZXqVRoWbK', NULL, NULL, NULL, NULL, NULL, 'anggota');
 
--- --------------------------------------------------------
-
---
--- Struktur dari tabel `pengembalian`
---
-
+-- ------------------------------------------------------------
+-- Tabel `pengembalian`
+-- ------------------------------------------------------------
+DROP TABLE IF EXISTS `pengembalian`;
 CREATE TABLE `pengembalian` (
   `kode_pengembalian` varchar(20) NOT NULL,
   `nik` int(11) DEFAULT NULL,
@@ -74,13 +69,13 @@ CREATE TABLE `pengembalian` (
   `jumlah_pengembalian` int(11) DEFAULT NULL,
   `bukti_pengembalian` varchar(255) DEFAULT NULL,
   `status_pembayaran_pengembalian` varchar(20) NOT NULL,
-  `keterangan_pembayaran_pengembalian` text NOT NULL
+  `keterangan_pembayaran_pengembalian` text NOT NULL,
+  PRIMARY KEY (`kode_pengembalian`),
+  UNIQUE KEY `pengembalian_pk` (`kode_pengembalian`),
+  KEY `mengembalikan_fk` (`nik`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
---
--- Dumping data untuk tabel `pengembalian`
---
-
+-- Data contoh tabel `pengembalian`
 INSERT INTO `pengembalian` (`kode_pengembalian`, `nik`, `kode_pinjam`, `tanggal_pengembalian`, `jumlah_pengembalian`, `bukti_pengembalian`, `status_pembayaran_pengembalian`, `keterangan_pembayaran_pengembalian`) VALUES
 ('PGM001', 101, 'PJM001', '2024-02-20', 5000000, 'bukti_pg_001.jpg', 'diterima', ''),
 ('PGM002', 102, 'PJM002', '2024-03-05', 3000000, 'bukti_pg_002.jpg', 'diterima', ''),
@@ -97,12 +92,10 @@ INSERT INTO `pengembalian` (`kode_pengembalian`, `nik`, `kode_pinjam`, `tanggal_
 ('PGM015', 210, 'PJM009', '2024-06-21', 500000, '1718943965_bukti_tf_1541571851_aaa3d39f_progressive.jpg', 'diterima', 'Selamat! Pembayaran saham Anda telah berhasil diverifikasi dan diterima.'),
 ('PGM016', 210, 'PJM009', '2024-06-21', 500000, '1718944180_bukti_tf_1541571851_aaa3d39f_progressive.jpg', 'diterima', 'Selamat! Pembayaran saham Anda telah berhasil diverifikasi dan diterima.');
 
--- --------------------------------------------------------
-
---
--- Struktur dari tabel `pinjam`
---
-
+-- ------------------------------------------------------------
+-- Tabel `pinjam`
+-- ------------------------------------------------------------
+DROP TABLE IF EXISTS `pinjam`;
 CREATE TABLE `pinjam` (
   `kode_pinjam` varchar(20) NOT NULL,
   `nik` int(11) DEFAULT NULL,
@@ -112,13 +105,13 @@ CREATE TABLE `pinjam` (
   `jatuh_tempo` date DEFAULT NULL,
   `status_pengajuan_pinjam` varchar(20) NOT NULL,
   `keterangan_pengajuan_pinjam` text NOT NULL,
-  `bunga_pinjaman` int(11) NOT NULL
+  `bunga_pinjaman` int(11) NOT NULL,
+  PRIMARY KEY (`kode_pinjam`),
+  UNIQUE KEY `pinjam_pk` (`kode_pinjam`),
+  KEY `meminjam_fk` (`nik`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
---
--- Dumping data untuk tabel `pinjam`
---
-
+-- Data contoh tabel `pinjam`
 INSERT INTO `pinjam` (`kode_pinjam`, `nik`, `jumlah_pinjam`, `tgl_pinjam`, `bukti_peminjaman`, `jatuh_tempo`, `status_pengajuan_pinjam`, `keterangan_pengajuan_pinjam`, `bunga_pinjaman`) VALUES
 ('PJM001', 101, 5000000, '2024-01-15', '', '2024-02-15', 'ditolak', '', 0),
 ('PJM002', 102, 3000000, '2024-02-01', '', '2024-03-01', 'ditolak', '', 0),
@@ -131,12 +124,10 @@ INSERT INTO `pinjam` (`kode_pinjam`, `nik`, `jumlah_pinjam`, `tgl_pinjam`, `bukt
 ('PJM009', 210, 2000000, '2024-06-21', '1718922551_bukti_tf_1541571851_aaa3d39f_progressive.jpg', '2024-11-21', 'diterima', 'Selamat! Pembayaran saham Anda telah berhasil diverifikasi dan diterima.', 100000),
 ('PJM010', 212, 50000, '2024-07-24', '1721827776_bukti_tf_1541571851_aaa3d39f_progressive.jpg', '2024-12-24', 'diterima', 'Selamat! Pembayaran saham Anda telah berhasil diverifikasi dan diterima.', 2500);
 
--- --------------------------------------------------------
-
---
--- Struktur dari tabel `saham`
---
-
+-- ------------------------------------------------------------
+-- Tabel `saham`
+-- ------------------------------------------------------------
+DROP TABLE IF EXISTS `saham`;
 CREATE TABLE `saham` (
   `kode_saham` varchar(20) NOT NULL,
   `nik` int(11) DEFAULT NULL,
@@ -144,13 +135,13 @@ CREATE TABLE `saham` (
   `bukti_pembayaran_saham` varchar(255) NOT NULL,
   `status_pembayaran_saham` varchar(12) NOT NULL,
   `keterangan_pembayaran_saham` text NOT NULL,
-  `tanggal_pembayaran_saham` date DEFAULT NULL
+  `tanggal_pembayaran_saham` date DEFAULT NULL,
+  PRIMARY KEY (`kode_saham`),
+  UNIQUE KEY `saham_pk` (`kode_saham`),
+  KEY `membayar_fk` (`nik`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
---
--- Dumping data untuk tabel `saham`
---
-
+-- Data contoh tabel `saham`
 INSERT INTO `saham` (`kode_saham`, `nik`, `jumlah_saham`, `bukti_pembayaran_saham`, `status_pembayaran_saham`, `keterangan_pembayaran_saham`, `tanggal_pembayaran_saham`) VALUES
 ('SHM001', 101, 100, '1717315288_WhatsApp_Image_2024-02-14_at_07_41_59_6c27eab8.jpg', 'diterima', 'jumlah dan bukti tidak sinkron', '2024-06-07'),
 ('SHM002', 102, 200, '1717315288_WhatsApp_Image_2024-02-14_at_07_41_59_6c27eab8.jpg', 'diterima', 'Pembayaran saham kedua', '2024-06-14'),
@@ -173,12 +164,10 @@ INSERT INTO `saham` (`kode_saham`, `nik`, `jumlah_saham`, `bukti_pembayaran_saha
 ('SHM021', 210, 250000, '1718920278_bukti_tf_1541571851_aaa3d39f_progressive.jpg', 'diterima', 'Selamat! Pembayaran saham Anda telah berhasil diverifikasi dan diterima.', '2024-06-20'),
 ('SHM022', 212, 250000, '1721827718_bukti_tf_1541571851_aaa3d39f_progressive.jpg', 'diterima', 'Selamat! Pembayaran saham Anda telah berhasil diverifikasi dan diterima.', '2024-07-24');
 
--- --------------------------------------------------------
-
---
--- Struktur dari tabel `tabungan`
---
-
+-- ------------------------------------------------------------
+-- Tabel `tabungan`
+-- ------------------------------------------------------------
+DROP TABLE IF EXISTS `tabungan`;
 CREATE TABLE `tabungan` (
   `kode_tabungan` varchar(20) NOT NULL,
   `nik` int(11) DEFAULT NULL,
@@ -186,13 +175,13 @@ CREATE TABLE `tabungan` (
   `jumlah_nabung` int(11) DEFAULT NULL,
   `bukti_pembayaran_tabungan` varchar(255) DEFAULT NULL,
   `status_pembayaran_tabungan` varchar(20) NOT NULL,
-  `keterangan_pembayaran_tabungan` text NOT NULL
+  `keterangan_pembayaran_tabungan` text NOT NULL,
+  PRIMARY KEY (`kode_tabungan`),
+  UNIQUE KEY `tabungan_pk` (`kode_tabungan`),
+  KEY `menabung_fk` (`nik`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
---
--- Dumping data untuk tabel `tabungan`
---
-
+-- Data contoh tabel `tabungan`
 INSERT INTO `tabungan` (`kode_tabungan`, `nik`, `tanggal_nabung`, `jumlah_nabung`, `bukti_pembayaran_tabungan`, `status_pembayaran_tabungan`, `keterangan_pembayaran_tabungan`) VALUES
 ('TAB001', 101, '2024-01-01', 1000000, '1717315288_WhatsApp_Image_2024-02-14_at_07_41_59_6c27eab8.jpg', 'ditolak', ''),
 ('TAB002', 102, '2024-01-05', 1500000, '1717315288_WhatsApp_Image_2024-02-14_at_07_41_59_6c27eab8.jpg', 'ditolak', ''),
@@ -209,78 +198,19 @@ INSERT INTO `tabungan` (`kode_tabungan`, `nik`, `tanggal_nabung`, `jumlah_nabung
 ('TAB013', 103, '2024-06-16', 20000, '1718495942_WhatsApp_Image_2024-02-14_at_07_41_59_6c27eab81.jpg', 'diterima', 'Selamat! Pembayaran saham Anda telah berhasil diverifikasi dan diterima.'),
 ('TAB014', 103, '2024-06-19', 200000, '1718775604_WhatsApp_Image_2024-02-14_at_07_51_53_9e6029f3.jpg', 'diterima', 'Selamat! Pembayaran saham Anda telah berhasil diverifikasi dan diterima.');
 
---
--- Indexes for dumped tables
---
-
---
--- Indeks untuk tabel `anggota`
---
-ALTER TABLE `anggota`
-  ADD PRIMARY KEY (`nik`),
-  ADD UNIQUE KEY `anggota_pk` (`nik`);
-
---
--- Indeks untuk tabel `pengembalian`
---
-ALTER TABLE `pengembalian`
-  ADD PRIMARY KEY (`kode_pengembalian`),
-  ADD UNIQUE KEY `pengembalian_pk` (`kode_pengembalian`),
-  ADD KEY `mengembalikan_fk` (`nik`);
-
---
--- Indeks untuk tabel `pinjam`
---
-ALTER TABLE `pinjam`
-  ADD PRIMARY KEY (`kode_pinjam`),
-  ADD UNIQUE KEY `pinjam_pk` (`kode_pinjam`),
-  ADD KEY `meminjam_fk` (`nik`);
-
---
--- Indeks untuk tabel `saham`
---
-ALTER TABLE `saham`
-  ADD PRIMARY KEY (`kode_saham`),
-  ADD UNIQUE KEY `saham_pk` (`kode_saham`),
-  ADD KEY `membayar_fk` (`nik`);
-
---
--- Indeks untuk tabel `tabungan`
---
-ALTER TABLE `tabungan`
-  ADD PRIMARY KEY (`kode_tabungan`),
-  ADD UNIQUE KEY `tabungan_pk` (`kode_tabungan`),
-  ADD KEY `menabung_fk` (`nik`);
-
---
--- Ketidakleluasaan untuk tabel pelimpahan (Dumped Tables)
---
-
---
--- Ketidakleluasaan untuk tabel `pengembalian`
---
+-- ------------------------------------------------------------
+-- Foreign key antar tabel
+-- ------------------------------------------------------------
 ALTER TABLE `pengembalian`
   ADD CONSTRAINT `fk_pengemba_mengembal_anggota` FOREIGN KEY (`nik`) REFERENCES `anggota` (`nik`);
 
---
--- Ketidakleluasaan untuk tabel `pinjam`
---
 ALTER TABLE `pinjam`
   ADD CONSTRAINT `fk_pinjam_meminjam_anggota` FOREIGN KEY (`nik`) REFERENCES `anggota` (`nik`);
 
---
--- Ketidakleluasaan untuk tabel `saham`
---
 ALTER TABLE `saham`
   ADD CONSTRAINT `fk_saham_membayar_anggota` FOREIGN KEY (`nik`) REFERENCES `anggota` (`nik`);
 
---
--- Ketidakleluasaan untuk tabel `tabungan`
---
 ALTER TABLE `tabungan`
   ADD CONSTRAINT `fk_tabungan_menabung_anggota` FOREIGN KEY (`nik`) REFERENCES `anggota` (`nik`);
-COMMIT;
 
-/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
-/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
-/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
+SET FOREIGN_KEY_CHECKS = 1;
