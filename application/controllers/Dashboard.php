@@ -26,6 +26,7 @@ class Dashboard extends My_Controller
         }
 
         $this->db->select("SUM(jumlah_saham) as total, MONTH(tanggal_pembayaran_saham) as bulan");
+        $this->db->group_by('MONTH(tanggal_pembayaran_saham)');
         $this->db->order_by('MONTH(tanggal_pembayaran_saham)');
         $saham_bar_chart = $this->db->get_where('saham', [
             'YEAR(tanggal_pembayaran_saham)=' => date('Y'),
@@ -33,6 +34,7 @@ class Dashboard extends My_Controller
         ])->result();
 
         $this->db->select("SUM(jumlah_nabung) as total, MONTH(tanggal_nabung) as bulan");
+        $this->db->group_by('MONTH(tanggal_nabung)');
         $this->db->order_by('MONTH(tanggal_nabung)');
         $tabungan_bar_chart = $this->db->get_where('tabungan', [
             'YEAR(tanggal_nabung)=' => date('Y'),
@@ -40,6 +42,7 @@ class Dashboard extends My_Controller
         ])->result();
 
         $this->db->select("SUM(jumlah_pinjam) as total, MONTH(tgl_pinjam) as bulan");
+        $this->db->group_by('MONTH(tgl_pinjam)');
         $this->db->order_by('MONTH(tgl_pinjam)');
         $pinjam_bar_chart = $this->db->get_where('pinjam', [
             'YEAR(tgl_pinjam)=' => date('Y'),
@@ -47,6 +50,7 @@ class Dashboard extends My_Controller
         ])->result();
 
         $this->db->select("SUM(jumlah_pengembalian) as total, MONTH(tanggal_pengembalian) as bulan");
+        $this->db->group_by('MONTH(tanggal_pengembalian)');
         $this->db->order_by('MONTH(tanggal_pengembalian)');
         $pengembalian_bar_chart = $this->db->get_where('pengembalian', [
             'YEAR(tanggal_pengembalian)=' => date('Y'),
