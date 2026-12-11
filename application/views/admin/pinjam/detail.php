@@ -97,7 +97,7 @@
                 </div>
                 <div class="col-md-3">
                   <strong>Sisa Cicilan:</strong>
-                  <?php $sisa_cicilan = $jumlah_pinjam - $total_pengembalian ?>
+                  <?php $sisa_cicilan = ($jumlah_pinjam + $bunga_pinjaman) - $total_pengembalian ?>
                   <?php echo $sisa_cicilan !== null ? idrFormat($sisa_cicilan) : '0'; ?>
                 </div>
                 <div class="col-md-12">

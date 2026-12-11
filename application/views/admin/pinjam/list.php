@@ -87,7 +87,7 @@
                 <thead>
                   <tr>
                     <th>Kode Pinjam</th>
-                    <th>Nama</th>
+                    <?= ($this->session->userdata('jabatan') !== 'anggota') ? '<th>Nama</th>' : '' ?>
                     <th>Jumlah Pengajuan</th>
                     <th>Tanggal Pinjam</th>
                     <th>Status</th>
@@ -98,7 +98,7 @@
                   <?php foreach ($pinjam as $p) { ?>
                     <tr>
                       <td><?php echo $p['kode_pinjam']; ?></td>
-                      <td><?php echo $p['nama']; ?></td>
+                      <?php echo ($this->session->userdata('jabatan') !== 'anggota') ? "<td>{$p['nama']}</td>" : ""; ?>
                       <td><?php echo idrFormat($p['jumlah_pinjam']); ?></td>
                       <td><?php echo $p['tgl_pinjam']; ?></td>
                       <td>
@@ -184,7 +184,7 @@
                 <tfoot>
                   <tr>
                     <th>Kode Pinjam</th>
-                    <th>Nama</th>
+                    <?= ($this->session->userdata('jabatan') !== 'anggota') ? '<th>Nama</th>' : '' ?>
                     <th>Jumlah Pengajuan</th>
                     <th>Tanggal Pinjam</th>
                     <th>Status</th>
@@ -207,7 +207,7 @@
 </div>
 
 <script>
-  document.getElementById('addButton').addEventListener('click', function () {
+  document.getElementById('addButton').addEventListener('click', function() {
     console.log('Hello'); // Pastikan pesan ini muncul di konsol saat tombol ditekan
     <?php if (($total_pinjam + $total_bunga) - $total_pengembalian > 0): ?>
       // Jika terdapat hutang, tampilkan SweetAlert dan reload halaman setelahnya

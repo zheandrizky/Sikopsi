@@ -98,13 +98,13 @@
 
     switch (status) {
       case 'diproses':
-        keteranganTextarea.value = 'Saat ini, pembayaran saham Anda sedang diproses untuk diverifikasi. Proses ini memastikan bahwa semua informasi dan dokumen terkait terverifikasi dengan benar.';
+        keteranganTextarea.value = 'Saat ini, pengajuan pinjam anda sedang diproses untuk diverifikasi. Proses ini memastikan bahwa semua informasi dan dokumen terkait terverifikasi dengan benar.';
         break;
       case 'diterima':
-        keteranganTextarea.value = 'Selamat! Pembayaran saham Anda telah berhasil diverifikasi dan diterima.';
+        keteranganTextarea.value = 'Selamat! pengajuan pinjam anda telah berhasil diverifikasi dan diterima.';
         break;
       case 'ditolak':
-        keteranganTextarea.value = 'Maaf, pembayaran saham Anda tidak dapat kami terima setelah melalui proses verifikasi.';
+        keteranganTextarea.value = 'Maaf, pengajuan pinjam anda tidak dapat kami terima setelah melalui proses verifikasi.';
         break;
       default:
         keteranganTextarea.value = '';

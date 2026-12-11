@@ -48,7 +48,7 @@ class Pinjam extends My_Controller
             'nik' => $this->session->userdata('nik'),
             'jumlah_pinjam' => $this->input->post('jumlah_pinjam'),
             'status_pengajuan_pinjam' => 'diproses',
-            'keterangan_pengajuan_pinjam' => 'Saat ini, pembayaran saham Anda sedang diproses untuk diverifikasi. Proses ini memastikan bahwa semua informasi dan dokumen terkait terverifikasi dengan benar',
+            'keterangan_pengajuan_pinjam' => 'Saat ini, pengajuan pinjam anda sedang diproses untuk diverifikasi. Proses ini memastikan bahwa semua informasi dan dokumen terkait terverifikasi dengan benar',
         );
         $this->Pinjam_model->add_pinjam($data);
         redirect('pinjam');
@@ -73,12 +73,9 @@ class Pinjam extends My_Controller
             $this->upload->initialize($config);
 
             if (!$this->upload->do_upload('bukti_pembayaran')) {
-                echo print_r('asjdjk');
-                die;
                 $data['error'] = $this->upload->display_errors();
                 log_message('error', 'Upload Error: ' . $data['error']);
                 $this->load->view('admin/template/upper.php', $data);
-                $this->load->view('admin/pinjam/add.php', $data);
                 $this->load->view('admin/template/lower.php');
             } else {
                 $upload_data = $this->upload->data();
