@@ -3,8 +3,11 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 
 /*
 | -------------------------------------------------------------------
-| DATABASE CONNECTIVITY SETTINGS
+| DATABASE CONNECTIVITY SETTINGS (EXAMPLE)
 | -------------------------------------------------------------------
+| Copy this file to `database.php`, then adjust the credentials below.
+| `database.php` is ignored by git so real credentials stay local.
+|
 | This file will contain the settings needed to access your database.
 |
 | For complete instructions please consult the 'Database Connection'
@@ -76,8 +79,8 @@ $query_builder = TRUE;
 $db['default'] = array(
 	'dsn'	=> '',
 	'hostname' => 'localhost',
-	'username' => 'root',
-	'password' => '',
+	'username' => 'your_db_username',
+	'password' => 'your_db_password',
 	'database' => 'sikopsi',
 	'dbdriver' => 'mysqli',
 	'dbprefix' => '',

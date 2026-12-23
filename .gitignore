@@ -17,6 +17,9 @@ user_guide_src/cilexer/dist/*
 user_guide_src/cilexer/pycilexer.egg-info/*
 /vendor/
 
+# Local database config (use database.example.php as template)
+application/config/database.php
+
 # IDE Files
 #-------------------------
 /nbproject/
